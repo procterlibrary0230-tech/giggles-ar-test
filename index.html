@@ -18,20 +18,9 @@ body {
 </style>
 </head>
 <body>
-  <div id="status" style="
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 9999;
-    background: red;
-    color: white;
-    padding: 15px;
-    font-size: 20px;"
-    Width: 250px;
-    min-height: 30pxl;
-    text-align: center;>
-    Searching for Giggles...
-  </div>
+<div id="status" style="position: fixed; top: 20px; left: 20px; z-index: 9999; background: red; color: white; padding: 15px; font-size: 20px; width: 250px; min-height: 30px; text-align: center;">
+Searching for Giggles...
+</div>
 <a-scene
   mindar-image="imageTargetSrc: ./targets.mind;"
   color-space="sRGB"
@@ -51,23 +40,25 @@ body {
   height="0.5"
   depth="0.5"
   color="red"
-  material=shader: flat">
+  material="shader: flat">
 </a-box>
 </a-entity>
 </a-scene>
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
-
-    const target = document.querySelector(
-      '[mindar-image-target]'
-    );
-
-    target.addEVentListener("targetLost", function() {
-      status.textContent = "Searching for Giggles...";
-      status.style.background = "red";
-    });
+document.addEventListener("DOMContentLoaded", function() {
+  const target = document.querySelector(
+    '[mindar-image-target]'
+  );
+  const status = document.getElementById("status");
+  target.addEventListener("targetFound", function() {
+    status.textContent = "Giggles detected!";
+    status.style.background = "green";
   });
+  target.addEventListener("targetLost", function() {
+    status.textContent = "Searching for Giggles...";
+    status.style.background = "red";
+  });
+});
 </script>
 </body>
 </html>
-  
