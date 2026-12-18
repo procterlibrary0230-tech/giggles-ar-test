@@ -28,18 +28,23 @@ Searching for Giggles...
   vr-mode-ui="enabled: false"
   device-orientation-permission-ui="enabled: false">
 
+<a-assets>
+  <a-asset-item
+    id="giggles"
+    src="./Giggles.glb>
+    </a-asset-item.
+</a-assets>
 <a-camera
   position="0 0 0"
   look-controls="enabled: false">
 </a-camera>
 <a-entity mindar-image-target="targetIndex: 0">
-<a-plane
-  position="0 0 0.01"
-  width="1"
-  height="1"
-  color="lime"
-  material="shader: flat; side: double">
-</a-plane>
+<a-gltf-model
+  source="#giggles"
+  position="0 0 0.2"
+  rotatation="0 0 0"
+  scale="0.5 0.5 0.5"
+</a-gltf-model>
 </a-entity>
 </a-scene>
 <script>
