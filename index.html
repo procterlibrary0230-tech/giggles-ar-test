@@ -5,58 +5,169 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
-<title>Giggles AR Test</title>
+<title>Library Creature Hunt</title>
+
 <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
 <style>
 body {
-  margin: 0;
-  overflow: hidden;
+  margin: 0;
+  overflow: hidden;
 }
 </style>
 </head>
+
 <body>
-<div id="status" style="position: fixed; top: 20px; left: 20px; z-index: 9999; background: red; color: white; padding: 15px; font-size: 20px; width: 250px; min-height: 30px; text-align: center;">
-Searching for Giggles...
+
+<div id="status" style="
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 9999;
+  background: red;
+  color: white;
+  padding: 15px;
+  font-size: 20px;
+  width: 250px;
+  min-height: 30px;
+  text-align: center;">
+Searching for creatures...
 </div>
+
 <a-scene
-  mindar-image="imageTargetSrc: ./targets.mind;"
-  color-space="sRGB"
-  renderer="colorManagement: true"
-  vr-mode-ui="enabled: false"
-  device-orientation-permission-ui="enabled: false">
+  mindar-image="imageTargetSrc: ./targets.mind;"
+  color-space="sRGB"
+  renderer="colorManagement: true"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false">
 
 <a-camera
-  position="0 0 0"
-  look-controls="enabled: false">
+  position="0 0 0"
+  look-controls="enabled: false">
 </a-camera>
+
+<!-- TARGET 0: GIGGLES -->
+
 <a-entity mindar-image-target="targetIndex: 0">
-<a-entity rotation="-90 180 0">
-<a-gltf-model
-  src="./Giggles.glb"
-  position="0 0 0.2"
-  rotatation="0 180 0"
-  scale="0.5 0.5 0.5">
-  </a-gltf-model>
+  <a-entity rotation="-90 0 0">
+    <a-gltf-model
+      src="./Giggles.glb"
+      position="0 0 0.2"
+      rotation="0 180 0"
+      scale="0.5 0.5 0.5">
+    </a-gltf-model>
+  </a-entity>
 </a-entity>
+
+<!-- TARGET 1: BARNABY -->
+
+<a-entity mindar-image-target="targetIndex: 1">
+  <a-entity rotation="-90 0 0">
+    <a-gltf-model
+      src="./Barnaby.glb"
+      position="0 0 0.2"
+      rotation="0 0 0"
+      scale="0.5 0.5 0.5">
+    </a-gltf-model>
+  </a-entity>
 </a-entity>
+
+<!-- TARGET 2: PUPUHARAKEKE -->
+
+<a-entity mindar-image-target="targetIndex: 2">
+  <a-entity rotation="-90 0 0">
+    <a-gltf-model
+      src="./Pupuharakeke.glb"
+      position="0 0 0.2"
+      rotation="0 0 0"
+      scale="0.5 0.5 0.5">
+    </a-gltf-model>
+  </a-entity>
+</a-entity>
+
+<!-- TARGET 3: TE WHEKE -->
+
+<a-entity mindar-image-target="targetIndex: 3">
+  <a-entity rotation="-90 0 0">
+    <a-gltf-model
+      src="./TeWheke.glb"
+      position="0 0 0.2"
+      rotation="0 0 0"
+      scale="0.5 0.5 0.5">
+    </a-gltf-model>
+  </a-entity>
+</a-entity>
+
+<!-- TARGET 4: QUILLWICK -->
+
+<a-entity mindar-image-target="targetIndex: 4">
+  <a-entity rotation="-90 0 0">
+    <a-gltf-model
+      src="./Quillwick.glb"
+      position="0 0 0.2"
+      rotation="0 0 0"
+      scale="0.5 0.5 0.5">
+    </a-gltf-model>
+  </a-entity>
+</a-entity>
+
 </a-scene>
+
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  const target = document.querySelector(
-    '[mindar-image-target]'
-  );
-  const status = document.getElementById("status");
-  target.addEventListener("targetFound", function() {
-    status.textContent = "Giggles detected!";
-    status.style.background = "green";
-  });
-  target.addEventListener("targetLost", function() {
-    status.textContent = "Searching for Giggles...";
-    status.style.background = "red";
-  });
+
+  const status = document.getElementById("status");
+
+  const creatures = [
+    "Giggles",
+    "Barnaby",
+    "Pupuharakeke",
+    "Te Wheke",
+    "Quillwick"
+  ];
+
+  const targets = document.querySelectorAll(
+    "[mindar-image-target]"
+  );
+
+  const visibleTargets = new Set();
+
+  targets.forEach(function(target, index) {
+
+    target.addEventListener("targetFound", function() {
+
+      visibleTargets.delete(index);
+      visibleTargets.add(index);
+
+      status.textContent = creatures[index] + " detected!";
+      status.style.background = "green";
+
+    });
+
+    target.addEventListener("targetLost", function() {
+
+      visibleTargets.delete(index);
+
+      if (visibleTargets.size > 0) {
+        const activeIndex = Array.from(visibleTargets).pop();
+        status.textContent = creatures[activeIndex] + " detected!";
+        status.style.background = "green";
+      } else {
+        status.textContent = "Searching for creatures...";
+        status.style.background = "red";
+      }
+
+    });
+
+  });
+
+});
+</script>
+
+</body>
+</html>
 });
 </script>
 </body>
